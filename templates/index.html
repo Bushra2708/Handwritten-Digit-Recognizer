@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Handwritten Digit Recognizer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="dark">
+
+<div id="particles"></div>
+
+<div class="cursor-glow"></div>
+
+<div class="theme-toggle">
+
+    <button onclick="toggleTheme()">
+        Toggle Theme
+    </button>
+
+</div>
+
+<div class="container">
+
+    <h1>Digit Recognizer</h1>
+
+    <p class="subtitle">
+        Draw a handwritten digit and let AI recognize it
+    </p>
+
+    <div class="canvas-wrapper">
+
+        <div class="scan-line"></div>
+
+        <canvas
+            id="canvas"
+            width="280"
+            height="280">
+        </canvas>
+
+    </div>
+
+    <div class="buttons">
+
+        <button onclick="clearCanvas()">
+            Clear
+        </button>
+
+        <button onclick="predictDigit()">
+            Predict
+        </button>
+
+    </div>
+
+    <div class="loading" id="loading">
+        Analyzing...
+    </div>
+
+    <div class="result-box">
+
+        <div id="result"></div>
+
+    </div>
+
+    <div class="footer">
+        Deep Learning • CNN • Flask • TensorFlow
+    </div>
+
+</div>
+
+<audio id="predict-sound">
+    <source
+        src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"
+        type="audio/mpeg">
+</audio>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

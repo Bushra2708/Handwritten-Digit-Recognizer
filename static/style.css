@@ -1,0 +1,729 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    height:100vh;
+
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    transition:0.5s ease;
+
+    position:relative;
+}
+
+
+/* =========================
+   DARK THEME
+========================= */
+
+body.dark{
+
+    background:
+        linear-gradient(
+            135deg,
+            #0B0F0C,
+            #1B4332,
+            #081C15,
+            #2D6A4F
+        );
+
+    color:#F5F5F0;
+}
+
+
+/* =========================
+   LIGHT THEME
+========================= */
+
+body.light{
+
+    background:
+        linear-gradient(
+            135deg,
+            #F8F7FF,
+            #EEE9FF,
+            #DDD6FE,
+            #C4B5FD
+        );
+
+    color:#2E1065;
+}
+
+
+/* =========================
+   PARTICLES
+========================= */
+
+#particles{
+
+    position:fixed;
+
+    width:100%;
+    height:100%;
+
+    overflow:hidden;
+
+    z-index:-3;
+}
+
+.particle{
+
+    position:absolute;
+
+    width:4px;
+    height:4px;
+
+    border-radius:50%;
+
+    animation:float 10s linear infinite;
+}
+
+
+/* Dark particles */
+
+body.dark .particle{
+
+    background:rgba(149,213,178,0.5);
+}
+
+
+/* Light particles */
+
+body.light .particle{
+
+    background:rgba(91,33,182,0.35);
+}
+
+
+@keyframes float{
+
+    from{
+
+        transform:
+            translateY(100vh)
+            scale(0.5);
+
+        opacity:0;
+    }
+
+    to{
+
+        transform:
+            translateY(-10vh)
+            scale(1.2);
+
+        opacity:1;
+    }
+}
+
+
+/* =========================
+   CURSOR GLOW
+========================= */
+
+.cursor-glow{
+
+    position:fixed;
+
+    width:240px;
+    height:240px;
+
+    border-radius:50%;
+
+    pointer-events:none;
+
+    transform:translate(-50%, -50%);
+
+    z-index:-2;
+
+    transition:
+        background 0.3s ease,
+        opacity 0.3s ease;
+}
+
+
+/* Dark glow */
+
+body.dark .cursor-glow{
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(149,213,178,0.18),
+            transparent 70%
+        );
+}
+
+
+/* Light glow */
+
+body.light .cursor-glow{
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(91,33,182,0.25),
+            transparent 70%
+        );
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container{
+
+    width:470px;
+
+    padding:40px;
+
+    border-radius:32px;
+
+    backdrop-filter:blur(18px);
+
+    position:relative;
+
+    overflow:hidden;
+
+    text-align:center;
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    transition:0.4s ease;
+
+    box-shadow:
+        0 8px 32px rgba(0,0,0,0.35);
+}
+
+
+/* Dark container */
+
+body.dark .container{
+
+    background:rgba(255,255,255,0.06);
+}
+
+
+/* Light container */
+
+body.light .container{
+
+    background:rgba(255,255,255,0.45);
+
+    box-shadow:
+        0 10px 30px rgba(91,33,182,0.08);
+}
+
+
+/* Floating blobs */
+
+.container::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:260px;
+    height:260px;
+
+    border-radius:50%;
+
+    top:-120px;
+    right:-120px;
+
+    filter:blur(45px);
+}
+
+
+/* Dark blob */
+
+body.dark .container::before{
+
+    background:
+        rgba(149,213,178,0.08);
+}
+
+
+/* Light blob */
+
+body.light .container::before{
+
+    background:
+        rgba(139,92,246,0.12);
+}
+
+
+.container::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:220px;
+    height:220px;
+
+    border-radius:50%;
+
+    bottom:-100px;
+    left:-100px;
+
+    filter:blur(45px);
+}
+
+
+/* Dark bottom blob */
+
+body.dark .container::after{
+
+    background:
+        rgba(45,106,79,0.18);
+}
+
+
+/* Light bottom blob */
+
+body.light .container::after{
+
+    background:
+        rgba(124,58,237,0.12);
+}
+
+
+/* =========================
+   HEADINGS
+========================= */
+
+h1{
+
+    font-size:36px;
+
+    font-weight:700;
+
+    margin-bottom:10px;
+
+    letter-spacing:1px;
+}
+
+.subtitle{
+
+    margin-bottom:28px;
+
+    font-size:14px;
+
+    opacity:0.8;
+}
+
+
+/* =========================
+   CANVAS
+========================= */
+
+.canvas-wrapper{
+
+    position:relative;
+
+    display:inline-block;
+}
+
+canvas{
+
+    background:black;
+
+    border-radius:22px;
+
+    cursor:crosshair;
+
+    transition:0.3s ease;
+
+    position:relative;
+}
+
+
+/* Dark canvas border */
+
+body.dark canvas{
+
+    border:2px solid rgba(149,213,178,0.25);
+
+    box-shadow:
+        0 0 25px rgba(149,213,178,0.15);
+}
+
+
+/* Light canvas border */
+
+body.light canvas{
+
+    border:2px solid rgba(124,58,237,0.3);
+
+    box-shadow:
+        0 0 25px rgba(124,58,237,0.15);
+}
+
+
+canvas:hover{
+
+    transform:scale(1.02);
+}
+
+
+/* =========================
+   AI SCAN LINE
+========================= */
+
+.scan-line{
+
+    position:absolute;
+
+    width:100%;
+    height:4px;
+
+    top:0;
+
+    border-radius:10px;
+
+    animation:scan 2.5s linear infinite;
+}
+
+
+/* Dark scan */
+
+body.dark .scan-line{
+
+    background:
+        rgba(149,213,178,0.5);
+}
+
+
+/* Light scan */
+
+body.light .scan-line{
+
+    background:
+        rgba(124,58,237,0.45);
+}
+
+
+@keyframes scan{
+
+    0%{
+        top:0;
+    }
+
+    100%{
+        top:100%;
+    }
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.buttons{
+
+    display:flex;
+
+    gap:18px;
+
+    margin-top:28px;
+}
+
+button{
+
+    flex:1;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:16px;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    color:white;
+
+    transition:0.3s ease;
+}
+
+
+/* Dark buttons */
+
+body.dark button{
+
+    background:
+        linear-gradient(
+            135deg,
+            #1B4332,
+            #2D6A4F
+        );
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,0.25);
+}
+
+
+/* Light buttons */
+
+body.light button{
+
+    background:
+        linear-gradient(
+            135deg,
+            #6D28D9,
+            #8B5CF6
+        );
+
+    box-shadow:
+        0 8px 20px rgba(91,33,182,0.18);
+}
+
+
+button:hover{
+
+    transform:
+        translateY(-3px)
+        scale(1.02);
+}
+
+
+body.dark button:hover{
+
+    background:
+        linear-gradient(
+            135deg,
+            #2D6A4F,
+            #40916C
+        );
+}
+
+
+body.light button:hover{
+
+    background:
+        linear-gradient(
+            135deg,
+            #7C3AED,
+            #A78BFA
+        );
+}
+
+
+button:active{
+
+    transform:scale(0.96);
+}
+
+
+/* =========================
+   LOADING TEXT
+========================= */
+
+.loading{
+
+    margin-top:20px;
+
+    opacity:0;
+
+    transition:0.3s ease;
+
+    font-weight:500;
+}
+
+
+/* Dark loading */
+
+body.dark .loading{
+
+    color:#95D5B2;
+}
+
+
+/* Light loading */
+
+body.light .loading{
+
+    color:#6D28D9;
+}
+
+
+.loading.active{
+
+    opacity:1;
+}
+
+
+/* =========================
+   RESULT BOX
+========================= */
+
+.result-box{
+
+    margin-top:28px;
+
+    padding:22px;
+
+    border-radius:22px;
+
+    transition:0.3s ease;
+}
+
+
+/* Dark result */
+
+body.dark .result-box{
+
+    background:rgba(255,255,255,0.04);
+
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+
+/* Light result */
+
+body.light .result-box{
+
+    background:rgba(255,255,255,0.5);
+
+    border:1px solid rgba(124,58,237,0.12);
+}
+
+
+/* =========================
+   RESULT TEXT
+========================= */
+
+#result{
+
+    font-size:44px;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    animation:neonPulse 1.5s infinite alternate;
+}
+
+
+/* Dark result text */
+
+body.dark #result{
+
+    color:#95D5B2;
+
+    text-shadow:
+        0 0 18px rgba(149,213,178,0.4);
+}
+
+
+/* Light result text */
+
+body.light #result{
+
+    color:#5B21B6;
+
+    text-shadow:
+        0 0 18px rgba(91,33,182,0.28);
+}
+
+
+@keyframes neonPulse{
+
+    from{
+
+        opacity:0.85;
+
+        transform:scale(1);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1.03);
+    }
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+
+    margin-top:24px;
+
+    font-size:12px;
+
+    opacity:0.7;
+}
+
+
+/* =========================
+   THEME TOGGLE
+========================= */
+
+.theme-toggle{
+
+    position:absolute;
+
+    top:20px;
+    right:20px;
+}
+
+.theme-toggle button{
+
+    padding:10px 16px;
+
+    border-radius:14px;
+
+    font-size:13px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:500px){
+
+    .container{
+
+        width:92%;
+
+        padding:28px;
+    }
+
+    canvas{
+
+        width:100%;
+        height:auto;
+    }
+
+    h1{
+
+        font-size:28px;
+    }
+
+    #result{
+
+        font-size:34px;
+    }
+}
