@@ -4,6 +4,7 @@ import cv2
 import base64
 import os
 import time
+import traceback
 
 os.environ["TF_CPP_MIN_LOG_LEVEL"] = "3"
 app = Flask(__name__)
@@ -15,37 +16,64 @@ interpreter = None
 input_details = None
 output_details = None
 model_h5 = None
-model_engine = None
+model_engine = "None"
+
+model_status = {
+    "engine": "None",
+    "tflite": {
+        "status": "not_loaded",
+        "error": None
+    },
+    "keras": {
+        "status": "not_loaded",
+        "error": None
+    }
+}
 
 # Initialize model
 try:
     if os.path.exists(TFLITE_PATH):
         try:
             import tflite_runtime.interpreter as tflite
-        except ImportError:
+        except (ImportError, ValueError) as imp_err:
             try:
                 import tensorflow.lite as tflite
-            except ImportError:
-                import tensorflow.lite.interpreter as tflite
+            except (ImportError, ValueError):
+                try:
+                    import tensorflow.lite.interpreter as tflite
+                except (ImportError, ValueError) as final_imp_err:
+                    raise ImportError(f"Could not import tflite_runtime or tensorflow.lite: {imp_err} / {final_imp_err}")
         
         interpreter = tflite.Interpreter(model_path=TFLITE_PATH)
         interpreter.allocate_tensors()
         input_details = interpreter.get_input_details()
         output_details = interpreter.get_output_details()
         model_engine = "TFLite"
+        model_status["engine"] = "TFLite"
+        model_status["tflite"]["status"] = "success"
         print("Loaded TFLite model successfully!")
     else:
-        raise FileNotFoundError("TFLite model not found.")
+        raise FileNotFoundError("TFLite model file not found.")
 except Exception as e:
-    print(f"TFLite model loading failed or skipped: {e}. Falling back to Keras H5 model...")
+    err_msg = f"{type(e).__name__}: {str(e)}\n{traceback.format_exc()}"
+    model_status["tflite"]["status"] = "failed"
+    model_status["tflite"]["error"] = err_msg
+    print(f"TFLite model loading failed: {e}. Falling back to Keras H5 model...")
+    
     try:
         import tensorflow as tf
         model_h5 = tf.keras.models.load_model(H5_PATH, compile=False)
         model_engine = "Keras H5"
+        model_status["engine"] = "Keras H5"
+        model_status["keras"]["status"] = "success"
         print("Loaded Keras H5 model successfully!")
     except Exception as ex:
+        ex_msg = f"{type(ex).__name__}: {str(ex)}\n{traceback.format_exc()}"
+        model_status["keras"]["status"] = "failed"
+        model_status["keras"]["error"] = ex_msg
         print(f"Critical Error: Failed to load Keras model: {ex}")
         model_engine = "None"
+        model_status["engine"] = "None"
 
 def preprocess_canvas_image(image):
     # Convert to grayscale
@@ -65,6 +93,18 @@ def preprocess_canvas_image(image):
 @app.route("/")
 def home():
     return render_template("index.html")
+
+@app.route("/status")
+def status():
+    return jsonify({
+        "model_status": model_status,
+        "tflite_path_exists": os.path.exists(TFLITE_PATH),
+        "h5_path_exists": os.path.exists(H5_PATH),
+        "python_version": os.sys.version,
+        "platform": os.sys.platform,
+        "numpy_version": np.__version__
+    })
+
 
 @app.route("/predict", methods=["POST"])
 def predict():

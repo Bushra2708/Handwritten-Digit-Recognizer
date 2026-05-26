@@ -204,6 +204,11 @@ async function predictDigit() {
                 <i class="fa-solid fa-triangle-exclamation"></i>
                 <h4>Prediction Failed</h4>
                 <p>${error.message}</p>
+                <div style="margin: 15px 0;">
+                    <a href="/status" target="_blank" class="btn btn-secondary" style="padding: 10px 18px; font-size: 0.85rem; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; border-radius: 12px; width: 100%; border: var(--border-glass);">
+                        <i class="fa-solid fa-square-poll-vertical"></i> View Server Diagnostics
+                    </a>
+                </div>
                 <span class="warning-tip">If the project was just deployed on Render, the backend container might be booting up. Please wait 30 seconds and try again!</span>
             </div>
         `;
