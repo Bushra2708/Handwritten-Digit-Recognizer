@@ -3,11 +3,15 @@ import tensorflow as tf
 import numpy as np
 import cv2
 import base64
+import os
 
+os.environ["TF_CPP_MIN_LOG_LEVEL"] = "3"
 app = Flask(__name__)
 
-model = tf.keras.models.load_model("digit_model.h5")
-
+model = tf.keras.models.load_model(
+    "digit_model.h5",
+    compile=False
+)
 
 def preprocess_canvas_image(image):
 
